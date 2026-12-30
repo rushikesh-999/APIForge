@@ -1,0 +1,15 @@
+# Official Python 3.12.16 slim image, Linux amd64 manifest.
+FROM python:3.12.16-slim@sha256:c0f2c86bffc717a7b42cb53ff6022ff5f51f25f355ef496fca4b06b316e78fcd
+
+WORKDIR /workspace
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+
+COPY requirements.txt ./
+RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+
+COPY pytest.ini ./
+COPY automation/ ./automation/
+COPY scripts/check_target.py scripts/container_suite.py ./scripts/
+COPY test_runner/pytest_bridge.py ./test_runner/
+
+ENTRYPOINT ["python", "-m", "scripts.container_suite"]

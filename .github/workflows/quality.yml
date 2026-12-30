@@ -1,0 +1,87 @@
+name: APIForge quality checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: Isolated ${{ matrix.suite }} tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [smoke, regression]
+    env:
+      APIFORGE_SUITE: ${{ matrix.suite }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Read the upstream sandbox fixture setup
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: mwinteringham/restful-booker-platform
+          ref: 60865403c827cb880187c71d7ad03c951e8d4f2c
+          path: .phase7/upstream
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.18.0'
+          package-manager-cache: false
+      - name: Run Pytest in a private Docker project
+        run: >-
+          python scripts/run_isolated_ci.py "$APIFORGE_SUITE"
+          --upstream-readme .phase7/upstream/README.md
+          --artifacts "ci-artifacts/$APIFORGE_SUITE"
+      - name: Render the Allure HTML report
+        if: always()
+        run: |
+          results="ci-artifacts/$APIFORGE_SUITE/allure-results"
+          if [ -d "$results" ]; then
+            npx --yes allure@3.34.1 generate "$results" --config allurerc.mjs \
+              --output "ci-artifacts/$APIFORGE_SUITE/allure-report"
+          fi
+      - name: Upload the suite evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: apiforge-${{ matrix.suite }}-evidence
+          path: ci-artifacts/${{ matrix.suite }}/
+          if-no-files-found: error
+          retention-days: 14
+
+  dashboard:
+    name: Build dashboard and static portfolio
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.18.0'
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - run: npm ci
+        working-directory: dashboard
+      - run: npm run build
+        working-directory: dashboard
+      - run: npm run build:portfolio
+        working-directory: dashboard
+      - name: Upload the deployable static site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: apiforge-portfolio-site
+          path: dashboard/dist-portfolio/
+          if-no-files-found: error
+          retention-days: 14

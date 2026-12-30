@@ -1,0 +1,17 @@
+/target_app/upstream/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+/dashboard/dist/
+/dashboard/dist-portfolio/
+/ci-artifacts/
+/.phase7/
+/allure-results/
+/allure-report/
+/runner-data/
+*.sqlite3
+*.log

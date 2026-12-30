@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "target": {
+    "name": "Restful Booker Platform",
+    "version": "2.2",
+    "commit": "60865403c827cb880187c71d7ad03c951e8d4f2c"
+  },
+  "live_dashboard": {
+    "timestamp": "2026-12-30T18:59:38.962Z",
+    "pages": [
+      "Overview",
+      "API Explorer",
+      "Test Cases",
+      "Test Runner",
+      "Defect Tracker",
+      "Execution History",
+      "Reports & Analytics",
+      "API Documentation",
+      "Settings"
+    ],
+    "healthy": 8,
+    "runs": {
+      "smoke": {
+        "id": "0fe7c949-f759-42f9-8fdd-ac375df50d0a",
+        "executed": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "duration_ms": 2656,
+        "finished_at": "2026-12-30T18:59:09.116627+00:00"
+      },
+      "individual": {
+        "id": "dbef2218-1cfe-4398-abeb-b8f5fc3eca4d",
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "duration_ms": 3609,
+        "finished_at": "2026-12-30T18:59:15.682824+00:00"
+      },
+      "full": {
+        "id": "93b0b4d0-6b8f-4252-b806-9f1e82630962",
+        "executed": 42,
+        "passed": 41,
+        "failed": 1,
+        "skipped": 0,
+        "errors": 0,
+        "duration_ms": 9687,
+        "finished_at": "2026-12-30T18:59:27.304567+00:00"
+      }
+    },
+    "defect": {
+      "id": "7716eb63-2bdf-4b78-b4d8-9c2cb6d08c34",
+      "key": "RBP-ROOM-001",
+      "case_id": "automation/targets/restful_booker/tests/test_rooms.py::test_absent_room_returns_not_found",
+      "expected": "HTTP 404",
+      "actual": "HTTP 500",
+      "status": "Confirmed"
+    },
+    "safeguards": [
+      404,
+      422,
+      422,
+      403,
+      404
+    ],
+    "explorer": {
+      "public_status": 200,
+      "protected_status": 200,
+      "guest_fields_redacted": true
+    },
+    "restart_verified": true,
+    "theme_persisted": true,
+    "mobile_verified": true,
+    "fixture_cleanup_verified": true
+  },
+  "postman": {
+    "source": "Postman collection via Newman",
+    "at": "2026-12-30T18:56:49.530Z",
+    "requests": 26,
+    "checks": 26,
+    "passed": 25,
+    "failed": [
+      {
+        "case": "P2-ROOM-03",
+        "status": 500
+      }
+    ],
+    "skipped": 0
+  },
+  "docker_suites": {
+    "smoke": {
+      "executed": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "health_probes_passed": 8,
+      "recorded_at": "2026-12-30T18:57:09.102638+00:00"
+    },
+    "regression": {
+      "executed": 42,
+      "passed": 41,
+      "failed": 1,
+      "skipped": 0,
+      "exit_code": 1,
+      "health_probes_passed": 8,
+      "recorded_at": "2026-12-30T18:58:06.818930+00:00"
+    }
+  },
+  "static_portfolio": {
+    "timestamp": "2026-12-30T19:02:19.921Z",
+    "pages": [
+      "Overview",
+      "API Explorer",
+      "Test Cases",
+      "Test Runner",
+      "Execution History",
+      "Defect Tracker",
+      "Reports & Analytics",
+      "API Documentation",
+      "Settings"
+    ],
+    "api_requests": 0,
+    "backend_running": false,
+    "static_subpath": "/portfolio/apiforge/",
+    "bookmark_reload_verified": true,
+    "readonly_controls_verified": true,
+    "download_run_id": "93b0b4d0-6b8f-4252-b806-9f1e82630962"
+  },
+  "failure_evidence": {
+    "id": "automation/targets/restful_booker/tests/test_rooms.py::test_absent_room_returns_not_found",
+    "status": "failed",
+    "expected": "HTTP 404",
+    "actual": "HTTP 500",
+    "http": [
+      {
+        "method": "GET",
+        "path": "/room/2147483647",
+        "status": 500,
+        "elapsed_ms": 33.483
+      }
+    ]
+  },
+  "screenshots": [
+    "docs/screenshots/live-overview.png",
+    "docs/screenshots/live-runner-failure.png",
+    "docs/screenshots/live-explorer.png",
+    "docs/screenshots/live-reports.png",
+    "docs/screenshots/portfolio-overview.png"
+  ]
+}

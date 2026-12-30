@@ -1,0 +1,51 @@
+services:
+  rbp-booking:
+    ports: !reset []
+    networks:
+      default:
+        aliases: [booking.apiforge.test]
+  rbp-room:
+    ports: !reset []
+    networks:
+      default:
+        aliases: [room.apiforge.test]
+  rbp-branding:
+    ports: !reset []
+    networks:
+      default:
+        aliases: [branding.apiforge.test]
+  rbp-assets:
+    ports: !reset []
+    networks:
+      default:
+        aliases: [assets.apiforge.test]
+  rbp-auth:
+    ports: !reset []
+    networks:
+      default:
+        aliases: [auth.apiforge.test]
+  rbp-report:
+    ports: !reset []
+    networks:
+      default:
+        aliases: [report.apiforge.test]
+  rbp-message:
+    ports: !reset []
+    networks:
+      default:
+        aliases: [message.apiforge.test]
+  qa:
+    profiles: [qa]
+    build:
+      context: .
+      dockerfile: Dockerfile.ci
+    environment:
+      APIFORGE_TARGET_ENV: compose
+    volumes:
+      - type: bind
+        source: ${APIFORGE_CI_ARTIFACTS:-./ci-artifacts}
+        target: /artifacts
+
+networks:
+  default:
+    internal: true

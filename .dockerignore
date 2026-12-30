@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!pytest.ini
+!automation/
+!automation/**
+!scripts/
+!scripts/check_target.py
+!scripts/container_suite.py
+!test_runner/
+!test_runner/pytest_bridge.py
+**/__pycache__/
+**/*.pyc
