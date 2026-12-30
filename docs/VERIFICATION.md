@@ -24,7 +24,7 @@ The only failing assertion across the full-suite and manual checks was the missi
 - Downloaded JSON, CSV, HTML, and Allure from the live full run. Verified the generated report counts and rendered the downloaded Allure archive. JUnit, structured results, and Allure for the two Docker suites agreed with their observed outcomes.
 - Served the refreshed portfolio under a static subpath with no backend. Verified all nine routes, a reloadable execution bookmark, read-only controls, and a recorded JSON download. The browser made zero API requests.
 
-This Phase 8 verification ran the workflow's Docker commands and checked the static build locally. Subsequent runs and their downloadable evidence are available in the [GitHub Actions history](https://github.com/rushikesh-999/APIForge/actions/workflows/quality.yml). The recorded dashboard is served by [GitHub Pages](https://rushikesh-999.github.io/APIForge/).
+This Phase 8 verification ran the workflow's Docker commands and checked the static build locally. The [GitHub Actions history](https://github.com/rushikesh-999/APIForge/actions/workflows/quality.yml) shows subsequent runs and lists their artifacts after upload. The [Pages workflow](https://github.com/rushikesh-999/APIForge/actions/workflows/pages.yml) tracks deployments of the recorded dashboard.
 
 ## Evidence
 
